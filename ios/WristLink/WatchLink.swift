@@ -152,7 +152,7 @@ final class WatchLink: NSObject, ObservableObject {
             delegate: self,
             queue: nil,
             // Lets iOS relaunch the app in the background and hand back the connection
-            options: [CBCentralManagerOptionRestoreIdentifierKey: "io.github.slymn08183.wristlink.central"]
+            options: [CBCentralManagerOptionRestoreIdentifierKey: "com.wristlink.app.central"]
         )
     }
 

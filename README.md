@@ -41,8 +41,8 @@ workflow. WristLink adds over 40 commits on top, about 11,400 lines in the watch
 - **Measured, not guessed:** notification delay and link-drop stats on the watch; a low-power BLE
   connection interval that brought WristLink to 0.2% of an overnight drain (batterystats); an
   experiment that measured at 8% of a day was switched off.
-- **iPhone builds without a Mac:** GitHub Actions on macOS runners build, ad-hoc sign and publish
-  the app as a SideStore source, so the iPhone installs updates itself.
+- **iPhone builds without a Mac:** GitHub Actions on macOS runners build the app unsigned; it is
+  signed on the developer's own computer and reaches the iPhone through TestFlight.
 - **Versions from git** (`git describe` and the commit count), so a local build and the release
   of the same commit always agree and the watch's updater never offers a downgrade.
 - **Its own name:** the package moved from `com.watchbridge` to `com.wristlink`, with a one-time
@@ -137,7 +137,7 @@ hide the watch from the iPhone.
 The watch updates itself: **WristLink → Settings → Updates** checks this repository's latest
 [release](https://github.com/slymn08183/WristLink/releases/latest) over Wi-Fi. The first
 update after installing with adb asks you to confirm it on the watch; later ones install on
-their own. On the iPhone, updates come through SideStore (see below).
+their own. On the iPhone, updates come through TestFlight (see below).
 
 The permissions the installer grants, for reference:
 
@@ -154,7 +154,8 @@ pm grant com.wristlink android.permission.BODY_SENSORS              # heart rate
 
 ### iPhone app (optional)
 
-No Mac needed: it is built on GitHub and installed with SideStore (or AltStore, Sideloadly). See [ios/README.md](ios/README.md).
+No Mac needed: it is built on GitHub. TestFlight is for the developer's own iPhone; to run
+your own copy, sign the build with SideStore, AltStore or Sideloadly. See [ios/README.md](ios/README.md).
 
 ## Battery
 
@@ -193,9 +194,8 @@ Watch builds: `./gradlew assembleDebug` (installs next to the release app as
 release (`v1.x.y`) that the watch's updater picks up; versions come from git, so a local build
 and the release of the same commit agree. See [docs/RELEASING.md](docs/RELEASING.md).
 
-iPhone builds run in GitHub Actions (`.github/workflows/ios.yml`) and land in the
-[`ios-latest`](https://github.com/slymn08183/WristLink/releases/tag/ios-latest) pre-release,
-which SideStore offers as an update.
+iPhone builds run in GitHub Actions (`.github/workflows/ios.yml`) and leave
+an unsigned `.ipa` as a workflow artifact.
 
 The watch ↔ iPhone protocol is in [docs/companion-protocol.md](docs/companion-protocol.md).
 

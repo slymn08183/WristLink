@@ -19,10 +19,10 @@ Android phone.
 - **Watch app** — `watchbridge/`, package `com.watchbridge`, Kotlin + Jetpack Compose (Wear).
   Target: Galaxy Watch4 Classic SM-R890, One UI 8 Watch / Wear OS (Android 16), `minSdk 30`,
   `compileSdk 34`. Fork **WristLink** at `github.com/slymn08183/WristLink`.
-- **iPhone app** — `ios/`, SwiftUI, bundle `io.github.slymn08183.wristlink`, iOS 17+. Built in
+- **iPhone app** — `ios/`, SwiftUI, bundle `com.wristlink.app`, iOS 17+. Built in
   GitHub Actions (XcodeGen → `xcodebuild` on `macos-15-intel`, unsigned, then ad-hoc `codesign`
-  with entitlements), published to the `ios-latest` pre-release with a SideStore/AltStore
-  `source.json`. No Mac is used locally.
+  with entitlements), kept as a workflow artifact, then signed locally and sent to
+  TestFlight (internal testing only). No Mac is used locally.
 - Code, commits, and docs in **English**. Keep the existing house style (comment density, naming).
 
 ### The companion link (already built — extend it, don't replace it)
@@ -73,8 +73,8 @@ watch (for notifications via ANCS), so the iPhone app finds the watch with
 - **Verify on device, every time.** Build → install → drive with adb (`am start`,
   `am broadcast ... DEBUG_SURFACE set-watchface`, `input`, `uiautomator dump`, `screencap`) →
   read the screenshot. Watch `logcat` for `FATAL`/`AndroidRuntime` and the app's own tags.
-- The iPhone app builds on push via `.github/workflows/ios.yml`; watch the run, then it lands in
-  `ios-latest` as Build N. There is no local Mac.
+- The iPhone app builds on push via `.github/workflows/ios.yml`; watch the run, then sign its
+  artifact (Build N) and upload it to TestFlight. There is no local Mac.
 
 ### Icon rendering
 
@@ -403,6 +403,6 @@ ever opens (e.g. a future root or a Samsung SDK partnership).
 - Everything that shows on a screen must also have a graceful empty/collecting/unavailable state.
 - Match the existing code style and the companion-protocol versioning discipline.
 - Verify on the real watch and the real iPhone after every phase (build → install → drive → screenshot
-  → logcat). The iPhone side ships through CI to `ios-latest`.
+  → logcat). The iPhone side ships through CI and TestFlight.
 - Reverse-engineered Samsung sources are reference only and are not committed. This repo keeps the
   derived facts (this doc + the analysis doc), not Samsung code.

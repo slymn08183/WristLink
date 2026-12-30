@@ -2,7 +2,7 @@
 # so no .xcodeproj is checked in and the app can be built without opening Xcode.
 name: WristLink
 options:
-  bundleIdPrefix: io.github.slymn08183
+  bundleIdPrefix: com.wristlink
   deploymentTarget:
     iOS: "17.0"
 targets:
@@ -16,6 +16,8 @@ targets:
         CFBundleDisplayName: WristLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Only the encryption iOS itself provides, so App Store Connect needn't ask on every build
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -34,13 +36,13 @@ targets:
         com.apple.developer.healthkit.access: []
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.slymn08183.wristlink
+        PRODUCT_BUNDLE_IDENTIFIER: com.wristlink.app
         SWIFT_VERSION: "5.0"
-        # CI overrides both with the run number, so SideStore/AltStore see every build as an update
+        # CI overrides both with the run number: App Store Connect takes a build number only once
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "1"
-        # Built unsigned in CI; AltStore/SideStore signs it with the user's own Apple ID on install
+        # Built unsigned in CI and signed afterwards, so no signing key is ever on GitHub
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Manual
         CODE_SIGNING_ALLOWED: NO
